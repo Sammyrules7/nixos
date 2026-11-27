@@ -27,6 +27,12 @@
           editor_port = 6005;
         };
       };
+      # Let clangd find libstdc++ headers on NixOS (needed by GDExtensions).
+      lsp.clangd = {
+        binary.arguments = [
+          "--query-driver=/run/current-system/sw/bin/g++,/nix/store/*gcc*/bin/g++"
+        ];
+      };
     };
   };
 }
