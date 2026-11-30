@@ -1,5 +1,23 @@
-{ config, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 
+let
+  # Match the nixpkgs revision/config that cache.nixos-cuda.org built
+  # blender.x86_64-linux.cuda with, so it is substituted instead of compiled.
+  blenderPkgs = import inputs.nixpkgs-blender {
+    system = pkgs.stdenv.hostPlatform.system;
+    config = {
+      allowUnfree = true;
+      cudaSupport = true;
+      inHydra = true;
+      allowAliases = false;
+    };
+  };
+in
 {
   imports = [
     ./hardware-configuration.nix
@@ -76,6 +94,7 @@
     imports = [
       ./displays.nix
     ];
+    features.blender.package = blenderPkgs.blender;
     features.btop.package = pkgs.btop.override { cudaSupport = true; };
     features.voxtype = {
       enable = true;

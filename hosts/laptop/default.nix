@@ -141,6 +141,7 @@
       height = 1504;
       bitrate = 40000;
     };
+    features.blender.package = pkgs.blender.override { rocmSupport = true; };
     features.btop.package = pkgs.btop.override { rocmSupport = true; };
     features.voxtype = {
       enable = true;

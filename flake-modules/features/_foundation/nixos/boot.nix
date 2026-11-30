@@ -15,9 +15,9 @@
   boot.tmp.useTmpfs = true;
 
   boot.kernelPackages = pkgs.linuxPackages_zen;
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_rustland";
+    config.default_sched = "scx_rustland";
   };
   boot.kernel.sysctl = {
     "vm.page-cluster" = 0;

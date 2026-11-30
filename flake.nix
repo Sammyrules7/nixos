@@ -2,6 +2,9 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    # Pinned to the revision cache.nixos-cuda.org builds Blender CUDA for.
+    nixpkgs-blender.url = "github:NixOS/nixpkgs/7387b85bd88ea125935fc231d98dbeec84ca33da";
+
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
 
